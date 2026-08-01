@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map — COP31 Türkiye App</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <div class="app">
+
+    <!-- layer filters at the left -->
+    <aside class="sidebar">
+      <h3>Layers</h3>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerTourism" checked onchange="refreshMarkers()">
+        <span class="swatch" style="background: #22c55e;"></span>
+        <label for="layerTourism" style="margin: 0;">Tourism &amp; city life</label>
+      </div>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerCop31" checked onchange="refreshMarkers()">
+        <span class="swatch" style="background: #3b82f6;"></span>
+        <label for="layerCop31" style="margin: 0;">COP31 operations</label>
+      </div>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerEco" onchange="refreshMarkers()">
+        <span class="swatch" style="background: #14532d;"></span>
+        <label for="layerEco" style="margin: 0;">Climate-friendly only</label>
+      </div>
+
+      <hr>
+
+      <h3>Leave a note</h3>
+      <p class="hint">Pin your impression of a place or a session to the map.</p>
+      <button class="ghost small" id="noteModeBtn" onclick="toggleNoteMode()">Start pinning</button>
+
+      <hr>
+      <p class="hint">Notes are checked by a moderator before anyone else sees them.</p>
+    </aside>
+
+    <!-- the map -->
+    <div class="map" id="map"></div>
+
+    <!-- details and notes at the rşght -->
+    <aside class="panel" id="panel">
+      <div class="empty">Pick a pin on the map to see what's there.</div>
+    </aside>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — COP31 Türkiye App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-wrap">
+    <div class="login-card">
+
+      <div class="logo">COP31 Türkiye</div>
+      <p class="tagline">Map-based guide to the conference and the city.</p>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.org" autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Your password" autocomplete="current-password">
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <button type="submit" onclick="handleLogin()">Sign in</button>
+
+      <div class="demo-accounts">
+        <strong>Demo accounts</strong><br>
+        Moderator — <code>admin@cop31.org</code> / <code>admin123</code><br>
+        Delegate — <code>user@cop31.org</code> / <code>user123</code>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    /* If someone is already signed in, ts skips the login page */
+    if (getSession() !== null) {
+      window.location.href = "map.html";
+    }
+
+    function handleLogin() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const errorBox = document.getElementById("errorMsg");
+
+      if (email.trim() === "" || password === "") {
+        errorBox.textContent = "Enter both your email and password.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (login(email, password)) {
+        window.location.href = "map.html";
+      } else {
+        errorBox.textContent = "That email and password don't match an account.";
+        errorBox.style.display = "block";
+      }
+    }
+
+    /* Pressing Enter in either box signs in too. */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") handleLogin();
+    });
+  </script>
+
+</body>
+</html>

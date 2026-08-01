@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderation — COP31 Türkiye App</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <div class="admin-wrap">
+
+    <div class="tabs">
+      <button class="tab active" id="tabQueue"  onclick="openTab('queue')">Notes awaiting review</button>
+      <button class="tab"        id="tabPlaces" onclick="openTab('places')">Places</button>
+      <button class="tab"        id="tabAll"    onclick="openTab('all')">All notes</button>
+    </div>
+
+    <!-- moderation queue -->
+    <section id="viewQueue">
+      <div class="section-note">
+        Notes reach this queue after the automatic screen. Anything it blocked outright
+        never arrives here. Approving a note publishes it at the audience its author chose.
+      </div>
+      <div id="queueList"></div>
+    </section>
+
+    <!-- places -->
+    <section id="viewPlaces" style="display: none;">
+      <div class="card">
+        <h3>Add a place</h3>
+        <div class="two-col">
+          <div>
+            <label for="pName">Name</label>
+            <input id="pName" placeholder="Green Leaf Café">
+          </div>
+          <div>
+            <label for="pType">Type</label>
+            <input id="pType" placeholder="Vegan restaurant">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="pLat">Latitude</label>
+            <input id="pLat" type="number" step="0.0001" placeholder="36.9402">
+          </div>
+          <div>
+            <label for="pLng">Longitude</label>
+            <input id="pLng" type="number" step="0.0001" placeholder="30.8164">
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <label for="pLayer">Layer</label>
+            <select id="pLayer">
+              <option value="tourism">Tourism &amp; city life</option>
+              <option value="cop31">COP31 operations</option>
+            </select>
+          </div>
+          <div>
+            <label for="pEco">Climate-friendly</label>
+            <select id="pEco">
+              <option value="no">No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="pInfo">Description</label>
+        <textarea id="pInfo" rows="2" placeholder="What should visitors know about it?"></textarea>
+
+        <div class="actions">
+          <button onclick="handleAddPlace()">Add place</button>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px;">Catalogue</h3>
+      <div id="placeList"></div>
+    </section>
+
+    <!-- every note no matter its status -->
+    <section id="viewAll" style="display: none;">
+      <div class="section-note">
+        The full record, including notes already approved or rejected. Approved notes can
+        be pulled back for review if someone reports them.
+      </div>
+      <div id="allList"></div>
+    </section>
+
+    <hr style="margin: 40px 0 20px; border: 0; border-top: 1px solid #d6e0d3;">
+    <p class="hint">
+      Demo data lives in this browser only.
+      <button class="ghost small" onclick="handleReset()">Reset demo data</button>
+    </p>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COP31 Türkiye App</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader"></header>
+
+  <div class="app">
+
+    <aside class="sidebar">
+      <h3 data-i18n="layers_title"></h3>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerTourism" checked onchange="refreshMarkers()">
+        <span class="swatch" style="background: #22c55e;"></span>
+        <label for="layerTourism" style="margin: 0;" data-i18n="layer_tourism"></label>
+      </div>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerCop31" checked onchange="refreshMarkers()">
+        <span class="swatch" style="background: #3b82f6;"></span>
+        <label for="layerCop31" style="margin: 0;" data-i18n="layer_cop31"></label>
+      </div>
+
+      <div class="layer-option">
+        <input type="checkbox" id="layerEco" onchange="refreshMarkers()">
+        <span class="swatch" style="background: #14532d;"></span>
+        <label for="layerEco" style="margin: 0;" data-i18n="layer_eco"></label>
+      </div>
+
+      <hr>
+
+      <h3 data-i18n="note_section"></h3>
+      <p class="hint" data-i18n="note_hint"></p>
+      <button class="ghost small" id="noteModeBtn" onclick="toggleNoteMode()" data-i18n="note_start"></button>
+
+      <hr>
+      <p class="hint" data-i18n="moderation_hint"></p>
+    </aside>
+
+    <div class="map" id="map"></div>
+
+    <aside class="panel" id="panel">
+      <div class="empty" data-i18n="panel_empty"></div>
+    </aside>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/translate.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/map.js"></script>
+
+</body>
+</html>
